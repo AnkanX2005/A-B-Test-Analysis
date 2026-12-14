@@ -1,0 +1,55 @@
+# ===========================================================================
+# EXPERIMENT TEMPLATE - copy to config/my_test.yaml and fill in.
+# Copy templates/experiment_template.yaml for a brand-new experiment.
+# ===========================================================================
+experiment:
+  name: "<your experiment name>"
+  hypothesis_null: "Version B has the same purchase conversion rate as Version A (difference = 0)."
+  hypothesis_alt: "Version B's purchase conversion rate differs from Version A's (difference != 0)."
+
+columns:                      # names of columns in the CSV
+  group: group
+  user: user_id
+  time: timestamp
+  primary_metric: converted   # 0/1 per user
+  revenue: revenue            # secondary metric, revenue per user (0 if no purchase)
+  segments: [device, user_type]
+
+labels:
+  control: control            # Version A
+  treatment: treatment        # Version B
+
+design:
+  alpha: 0.05                 # accepted false-positive rate
+  power: 0.80                 # chance of detecting the MDE if it is real
+  baseline_rate: 0.10         # current conversion rate of Version A
+  mde_abs: 0.01               # smallest lift worth designing for: +1.0 percentage point
+  practical_min_abs: 0.005    # below +0.5 pp we would not ship even if "significant"
+  alternative: two-sided      # two-sided | larger | smaller
+  treatment_share: 0.5        # planned share of traffic sent to B
+  srm_alpha: 0.001            # SRM alarm threshold (deliberately strict)
+  daily_traffic: 2300         # users entering the test per day (for run-time estimate)
+
+guardrails:                   # metrics that must NOT get meaningfully worse
+  - {name: "Page load time (ms)",    column: page_load_ms, kind: mean,       higher_is_worse: true, tolerance: 100}
+  - {name: "Bounce rate",            column: bounced,      kind: proportion, higher_is_worse: true, tolerance: 0.01}
+  - {name: "Refund rate (purchasers)", column: refunded,    kind: proportion, higher_is_worse: true, tolerance: 0.02, subset_column: converted}
+
+sensitivity:
+  n_boot: 2000
+  seed: 42
+
+sequential:
+  n_looks: 5                  # how many planned interim looks
+  n_sims: 100000              # Monte-Carlo simulations for boundaries
+
+paths:
+  data: data/raw/ab_test_data.csv
+  output: reports
+
+generator:                    # only used when the CSV does not exist yet (synthetic data)
+  n_users: 32000
+  seed: 42
+  days: 14
+  relative_lifts: {control: 0.0, treatment: 0.12}   # B truly lifts conversion by ~12% relative
+  load_penalty_ms: 25

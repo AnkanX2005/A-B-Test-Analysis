@@ -1,0 +1,488 @@
+{
+  "clean_report": {
+    "rows_in": 32128,
+    "contaminated_users_removed": 0,
+    "duplicate_rows_removed": 128,
+    "rows_missing_key_fields": 0,
+    "rows_invalid_label_or_metric": 0,
+    "rows_out": 32000
+  },
+  "design": {
+    "baseline_rate": 0.1,
+    "target_rate": 0.11,
+    "mde_abs": 0.01,
+    "mde_rel": 0.09999999999999999,
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "n_required_per_arm": 14751,
+    "n_required_per_arm_statsmodels": 14745,
+    "n_required_total": 29502,
+    "planned_runtime_days": 13,
+    "n_actual_per_arm": 15991,
+    "power_at_actual_n": 0.8308878111899057,
+    "mde_at_actual_n": 0.009594598172592547,
+    "fully_powered": true
+  },
+  "srm": {
+    "observed": {
+      "control": 16009,
+      "treatment": 15991
+    },
+    "expected": {
+      "control": 16000.0,
+      "treatment": 16000.0
+    },
+    "chi2": 0.010125,
+    "p_value": 0.9198496911827961,
+    "alpha": 0.001,
+    "passed": true
+  },
+  "balance": [
+    {
+      "covariate": "device",
+      "chi2": 0.1900978053237407,
+      "p_value": 0.6628352274714365,
+      "passed": true
+    },
+    {
+      "covariate": "user_type",
+      "chi2": 0.014887103816166904,
+      "p_value": 0.9028889445195528,
+      "passed": true
+    }
+  ],
+  "daily_srm": [
+    {
+      "day": "2026-11-01",
+      "n": "2321",
+      "p_value": "0.27128178392435304",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-02",
+      "n": "2306",
+      "p_value": "0.6468557901296696",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-03",
+      "n": "2233",
+      "p_value": "0.9493796318703168",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-04",
+      "n": "2265",
+      "p_value": "0.18558560761930384",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-05",
+      "n": "2302",
+      "p_value": "0.4785473051201812",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-06",
+      "n": "2201",
+      "p_value": "0.2085370174232585",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-07",
+      "n": "2289",
+      "p_value": "0.12705762111791552",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-08",
+      "n": "2344",
+      "p_value": "0.1861988495494182",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-09",
+      "n": "2308",
+      "p_value": "0.47911961442553863",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-10",
+      "n": "2310",
+      "p_value": "0.15711962346169128",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-11",
+      "n": "2294",
+      "p_value": "0.6163087594126744",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-12",
+      "n": "2189",
+      "p_value": "0.8810683670422024",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-13",
+      "n": "2290",
+      "p_value": "0.7068094422544404",
+      "flagged": "False"
+    },
+    {
+      "day": "2026-11-14",
+      "n": "2348",
+      "p_value": "0.741252369699237",
+      "flagged": "False"
+    }
+  ],
+  "primary": {
+    "ztest": {
+      "metric": "conversion rate",
+      "test": "two-proportion z-test",
+      "n_control": 16009,
+      "n_treatment": 15991,
+      "mean_control": 0.10175526266475107,
+      "mean_treatment": 0.111125007816897,
+      "abs_diff": 0.009369745152145934,
+      "rel_lift": 0.09208118486231077,
+      "ci_low": 0.0026124587998618857,
+      "ci_high": 0.01612703150442998,
+      "ci_level": 0.95,
+      "statistic": 2.717458394339292,
+      "p_value": 0.006578542580129007,
+      "effect_size": 0.03038866510788618,
+      "effect_size_name": "Cohen's h",
+      "alpha": 0.05,
+      "alternative": "two-sided",
+      "rel_ci_low": 0.024829402538849354,
+      "rel_ci_high": 0.16374619168389626
+    },
+    "chi_square": {
+      "chi2": 7.384580124965073,
+      "p_value": 0.006578542580129028,
+      "dof": 1,
+      "phi": 0.015191054239425206
+    },
+    "tests_agree": true
+  },
+  "revenue": {
+    "metric": "revenue per user",
+    "test": "Welch t-test",
+    "n_control": 16009,
+    "n_treatment": 15991,
+    "mean_control": 4.942682865887938,
+    "mean_treatment": 5.409991870427115,
+    "abs_diff": 0.46730900453917723,
+    "rel_lift": 0.09454561767746081,
+    "ci_low": 0.06641542511789122,
+    "ci_high": 0.8682025839604632,
+    "ci_level": 0.95,
+    "statistic": 2.284754948975027,
+    "p_value": 0.02233373852752803,
+    "effect_size": 0.025545185640245546,
+    "effect_size_name": "Cohen's d",
+    "alpha": 0.05,
+    "alternative": "two-sided",
+    "rel_ci_low": 0.013437120470799192,
+    "rel_ci_high": 0.17565411488412241
+  },
+  "guardrails": [
+    {
+      "name": "Page load time (ms)",
+      "control_value": 1804.6320843532292,
+      "treatment_value": 1831.5090155179996,
+      "diff": 26.87693116477044,
+      "harm": 26.87693116477044,
+      "harm_upper_bound": 39.6466849988266,
+      "tolerance": 100,
+      "p_value": 2.4217432479817165e-21,
+      "passed": true
+    },
+    {
+      "name": "Bounce rate",
+      "control_value": 0.314822912111937,
+      "treatment_value": 0.3063598274029141,
+      "diff": -0.008463084709022906,
+      "harm": -0.008463084709022906,
+      "harm_upper_bound": 4.626373976834505e-05,
+      "tolerance": 0.01,
+      "p_value": 0.00017923693061139704,
+      "passed": true
+    },
+    {
+      "name": "Refund rate (purchasers)",
+      "control_value": 0.0570902394106814,
+      "treatment_value": 0.04727068092290377,
+      "diff": -0.00981955848777763,
+      "harm": -0.00981955848777763,
+      "harm_upper_bound": 0.0027492460957737296,
+      "tolerance": 0.02,
+      "p_value": 4.7617005689621505e-05,
+      "passed": true
+    }
+  ],
+  "sensitivity": {
+    "segments": [
+      {
+        "segment": "device",
+        "level": "desktop",
+        "n": "12924",
+        "control_rate": "0.12860688799255351",
+        "treatment_rate": "0.13538129052176598",
+        "abs_diff": "0.006774402529212464",
+        "ci_low": "-0.00489600655455062",
+        "ci_high": "0.01844481161297555",
+        "p_raw": "0.2552894277650072",
+        "heterogeneity_p": "0.5641773521492712",
+        "p_holm": "0.370275054106566",
+        "significant_after_holm": "False"
+      },
+      {
+        "segment": "device",
+        "level": "mobile",
+        "n": "19076",
+        "control_rate": "0.08365575656174841",
+        "treatment_rate": "0.0946073793755913",
+        "abs_diff": "0.01095162281384289",
+        "ci_low": "0.0028656763444627944",
+        "ci_high": "0.019037569283222984",
+        "p_raw": "0.007943198739600157",
+        "heterogeneity_p": "0.5641773521492712",
+        "p_holm": "0.03177279495840063",
+        "significant_after_holm": "True"
+      },
+      {
+        "segment": "user_type",
+        "level": "new",
+        "n": "17534",
+        "control_rate": "0.07814282454939539",
+        "treatment_rate": "0.08359945255474452",
+        "abs_diff": "0.005456628005349129",
+        "ci_low": "-0.0026138648976123183",
+        "ci_high": "0.013527120908310576",
+        "p_raw": "0.185137527053283",
+        "heterogeneity_p": "0.2147063107553977",
+        "p_holm": "0.370275054106566",
+        "significant_after_holm": "False"
+      },
+      {
+        "segment": "user_type",
+        "level": "returning",
+        "n": "14466",
+        "control_rate": "0.1303327350545354",
+        "treatment_rate": "0.14453828049286999",
+        "abs_diff": "0.014205545438334577",
+        "ci_low": "0.0029861319564148305",
+        "ci_high": "0.02542495892025432",
+        "p_raw": "0.013092463445344968",
+        "heterogeneity_p": "0.2147063107553977",
+        "p_holm": "0.039277390336034904",
+        "significant_after_holm": "True"
+      }
+    ],
+    "bootstrap_conversion": {
+      "mean_diff": 0.009431884087822699,
+      "ci_low": 0.0028676804971957738,
+      "ci_high": 0.016309916391028228,
+      "n_boot": 2000
+    },
+    "outliers": {
+      "cap_value": 163.2239999999999,
+      "capped_ttest": {
+        "metric": "revenue per user (capped at p99)",
+        "test": "Welch t-test",
+        "n_control": 16009,
+        "n_treatment": 15991,
+        "mean_control": 4.9060468486476365,
+        "mean_treatment": 5.360123569507848,
+        "abs_diff": 0.4540767208602112,
+        "rel_lift": 0.09255450159131247,
+        "ci_low": 0.06407685792358941,
+        "ci_high": 0.844076583796833,
+        "ci_level": 0.95,
+        "statistic": 2.2820720129926007,
+        "p_value": 0.022491639953087946,
+        "effect_size": 0.025515060494238045,
+        "effect_size_name": "Cohen's d",
+        "alpha": 0.05,
+        "alternative": "two-sided",
+        "rel_ci_low": 0.01306079210011057,
+        "rel_ci_high": 0.1720482110825144
+      },
+      "mann_whitney_p": 0.00733418079571369
+    },
+    "novelty": {
+      "daily": [
+        {
+          "day": "2026-11-01",
+          "n": "2321",
+          "diff": "0.0015125648374735706",
+          "day_index": "0"
+        },
+        {
+          "day": "2026-11-02",
+          "n": "2306",
+          "diff": "0.014386649093349219",
+          "day_index": "1"
+        },
+        {
+          "day": "2026-11-03",
+          "n": "2233",
+          "diff": "-0.005984421251915242",
+          "day_index": "2"
+        },
+        {
+          "day": "2026-11-04",
+          "n": "2265",
+          "diff": "0.0036260381845932",
+          "day_index": "3"
+        },
+        {
+          "day": "2026-11-05",
+          "n": "2302",
+          "diff": "0.012344169022251203",
+          "day_index": "4"
+        },
+        {
+          "day": "2026-11-06",
+          "n": "2201",
+          "diff": "0.00559893573948754",
+          "day_index": "5"
+        },
+        {
+          "day": "2026-11-07",
+          "n": "2289",
+          "diff": "0.007867498937753903",
+          "day_index": "6"
+        },
+        {
+          "day": "2026-11-08",
+          "n": "2344",
+          "diff": "-0.004418021798682753",
+          "day_index": "7"
+        },
+        {
+          "day": "2026-11-09",
+          "n": "2308",
+          "diff": "0.027307542959546405",
+          "day_index": "8"
+        },
+        {
+          "day": "2026-11-10",
+          "n": "2310",
+          "diff": "0.006009592840706776",
+          "day_index": "9"
+        },
+        {
+          "day": "2026-11-11",
+          "n": "2294",
+          "diff": "0.026785965419072355",
+          "day_index": "10"
+        },
+        {
+          "day": "2026-11-12",
+          "n": "2189",
+          "diff": "0.007047226938738715",
+          "day_index": "11"
+        },
+        {
+          "day": "2026-11-13",
+          "n": "2290",
+          "diff": "0.0027537408157785465",
+          "day_index": "12"
+        },
+        {
+          "day": "2026-11-14",
+          "n": "2348",
+          "diff": "0.02653728163736782",
+          "day_index": "13"
+        }
+      ],
+      "slope_per_day": 0.0010943540037771547,
+      "slope_p_value": 0.13582303810398788,
+      "first_half_diff": 0.0056216335089990565,
+      "second_half_diff": 0.013146189830361124,
+      "flagged": false
+    }
+  },
+  "interim": [
+    {
+      "look": "1",
+      "info_fraction": "0.2",
+      "n_users": "6400",
+      "z": "0.8418143251725643",
+      "naive_boundary": "1.959963984540054",
+      "obf_boundary": "4.52415459978286",
+      "crosses_naive": "False",
+      "crosses_obf": "False"
+    },
+    {
+      "look": "2",
+      "info_fraction": "0.4",
+      "n_users": "12800",
+      "z": "0.6931312716661466",
+      "naive_boundary": "1.959963984540054",
+      "obf_boundary": "3.199060396642771",
+      "crosses_naive": "False",
+      "crosses_obf": "False"
+    },
+    {
+      "look": "3",
+      "info_fraction": "0.6",
+      "n_users": "19200",
+      "z": "0.9603812774917999",
+      "naive_boundary": "1.959963984540054",
+      "obf_boundary": "2.6120218760401177",
+      "crosses_naive": "False",
+      "crosses_obf": "False"
+    },
+    {
+      "look": "4",
+      "info_fraction": "0.8",
+      "n_users": "25600",
+      "z": "2.1357865679987116",
+      "naive_boundary": "1.959963984540054",
+      "obf_boundary": "2.26207729989143",
+      "crosses_naive": "True",
+      "crosses_obf": "False"
+    },
+    {
+      "look": "5",
+      "info_fraction": "1.0",
+      "n_users": "32000",
+      "z": "2.717458394339292",
+      "naive_boundary": "1.959963984540054",
+      "obf_boundary": "2.023263445166566",
+      "crosses_naive": "True",
+      "crosses_obf": "True"
+    }
+  ],
+  "peeking": {
+    "n_looks": 5,
+    "alpha_nominal": 0.05,
+    "false_positive_rate_naive_peeking": 0.13961,
+    "false_positive_rate_obrien_fleming": 0.05124,
+    "false_positive_rate_pocock": 0.04933
+  },
+  "decision": {
+    "label": "SHIP",
+    "headline": "Version B is a real, meaningful, safe improvement.",
+    "reasons": [
+      "Conversion 10.18% -> 11.11% (+0.94 pp, +9.2% relative; 95% CI +0.26 pp to +1.61 pp; p = 0.0066).",
+      "All 3 guardrails are within tolerance."
+    ],
+    "warnings": [
+      "Lower end of the CI (+0.26 pp) is under the practical minimum - true lift may be modest."
+    ]
+  },
+  "figures": {
+    "power": "/home/claude/ab_test_analysis/reports/figures/power_curve.png",
+    "conversion": "/home/claude/ab_test_analysis/reports/figures/conversion.png",
+    "segments": "/home/claude/ab_test_analysis/reports/figures/segments.png",
+    "daily": "/home/claude/ab_test_analysis/reports/figures/daily_lift.png",
+    "sequential": "/home/claude/ab_test_analysis/reports/figures/sequential.png",
+    "peeking": "/home/claude/ab_test_analysis/reports/figures/peeking.png"
+  }
+}
